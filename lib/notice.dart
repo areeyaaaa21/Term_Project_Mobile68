@@ -1,6 +1,6 @@
-import 'dart:convert'; // สำหรับแปลงข้อมูลเป็น JSON
+import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http; // สำหรับยิง API
+import 'package:http/http.dart' as http; //สำหรับยิงAPI
 import 'search_page.dart';
 import 'station.dart';
 
@@ -14,12 +14,12 @@ class NoticePage extends StatefulWidget {
 class _NoticePageState extends State<NoticePage> {
   int _selectedIndex = 2;
 
-  // 1. สร้าง Controller สำหรับดึงข้อความที่ผู้ใช้พิมพ์
+  //สร้าง Controller สำหรับดึงข้อความที่ผู้ใช้พิมพ์
   final TextEditingController _reportController = TextEditingController();
 
-  // 2. ฟังก์ชันแสดงกล่อง Dialog
+  //ฟังก์ชันแสดงกล่อง Dialog
   void _showReportDialog() {
-    _reportController.clear(); // ล้างข้อความเก่าก่อนเปิด
+    _reportController.clear();
 
     showDialog(
       context: context,
@@ -27,16 +27,16 @@ class _NoticePageState extends State<NoticePage> {
         return AlertDialog(
           title: const Text("Report Issue"),
           content: TextField(
-            controller: _reportController, // เชื่อม Controller
+            controller: _reportController, //เชื่อม Controller
             decoration: const InputDecoration(
               hintText: "เช่น รถมาช้า, ขับรถโดยประมาท...",
               border: OutlineInputBorder(),
             ),
-            maxLines: 3, // ให้พิมพ์ได้ 3 บรรทัด
+            maxLines: 3, //ให้พิมพ์ได้ 3 บรรทัด
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context), // ปิดกล่อง
+              onPressed: () => Navigator.pop(context), //ปิดกล่อง
               child: const Text(
                 "cancle",
                 style: TextStyle(color: Color.fromARGB(255, 119, 119, 119)),
@@ -48,9 +48,9 @@ class _NoticePageState extends State<NoticePage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
-                Navigator.pop(context); // ปิดกล่องก่อน
+                Navigator.pop(context); //ปิดกล่องก่อน
                 if (_reportController.text.isNotEmpty) {
-                  // ถ้ามีข้อความ ให้ส่งข้อมูลไปฟังก์ชัน POST
+                  //ถ้ามีข้อความให้ส่งข้อมูลไปฟังก์ชัน POST
                   _sendReport(_reportController.text);
                 }
               },
@@ -62,33 +62,33 @@ class _NoticePageState extends State<NoticePage> {
     );
   }
 
-  // 3. ฟังก์ชัน POST (รับข้อความมาส่ง)
+  //ฟังก์ชัน POST (รับข้อความมาส่ง)
   Future<void> _sendReport(String userMessage) async {
     final url = Uri.parse('https://jsonplaceholder.typicode.com/posts');
 
     try {
-      // โชว์ Loading หมุนๆ
+      //โชว์ Loading หมุนๆ
       showDialog(
         context: context,
         barrierDismissible: false,
         builder: (context) => const Center(child: CircularProgressIndicator()),
       );
 
-      // ยิงข้อมูลไป Server (POST)
+      //ยิงข้อมูลไป Server (POST)
       final response = await http.post(
         url,
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
           "title": "Report from BusWay User",
-          "body": userMessage, // <--- เอาข้อความที่ผู้ใช้พิมพ์ใส่ตรงนี้
+          "body": userMessage, //เอาข้อความที่ผู้ใช้พิมพ์ใส่ตรงนี้
           "userId": 1,
         }),
       );
 
-      if (mounted) Navigator.pop(context); // ปิด Loading
+      if (mounted) Navigator.pop(context); //ปิดLoading
 
       if (response.statusCode == 201) {
-        // ส่งสำเร็จ
+        //ส่งสำเร็จ
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -102,7 +102,7 @@ class _NoticePageState extends State<NoticePage> {
         throw Exception('Failed to post data');
       }
     } catch (e) {
-      if (mounted) Navigator.pop(context); // ปิด Loading ถ้า Error
+      if (mounted) Navigator.pop(context); //ปิด Loading ถ้าError
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -124,7 +124,7 @@ class _NoticePageState extends State<NoticePage> {
           IconButton(
             icon: const Icon(Icons.report_problem, color: Colors.white),
             tooltip: "Report Issue",
-            onPressed: _showReportDialog, // <--- กดแล้วเรียก Dialog ขึ้นมา
+            onPressed: _showReportDialog,
           ),
         ],
       ),

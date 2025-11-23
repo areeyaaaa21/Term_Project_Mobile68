@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'map.dart';
-import 'station.dart'; // หน้า Bookmark
-import 'notice.dart'; // หน้าแจ้งเตือน// <--- เพิ่มบรรทัดนี้ // เชื่อมหน้า Station (Bookmark)
+import 'station.dart';
+import 'notice.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -29,13 +29,12 @@ class _SearchPageState extends State<SearchPage> {
       ),
       body: Column(
         children: [
-          // --- ส่วนที่ 1: กล่องค้นหา ---
+          //กล่องค้นหา
           Container(
             padding: const EdgeInsets.all(16.0),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Timeline Icon (เส้นเชื่อมจุด)
                 Column(
                   children: [
                     const SizedBox(height: 13),
@@ -50,12 +49,11 @@ class _SearchPageState extends State<SearchPage> {
                 ),
                 const SizedBox(width: 15),
 
-                // Input Fields
+                //Input Fields
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      // กล่อง 1: ต้นทาง
                       _buildInputBox(
                         controller: _originController,
                         hint: "Enter origin",
@@ -63,7 +61,7 @@ class _SearchPageState extends State<SearchPage> {
 
                       const SizedBox(height: 15),
 
-                      // กล่อง 2: ปลายทาง (มี Mouse Hover)
+                      //ปลายทาง
                       MouseRegion(
                         onEnter: (_) {
                           if (_destinationController.text.isEmpty) {
@@ -81,7 +79,7 @@ class _SearchPageState extends State<SearchPage> {
 
                       const SizedBox(height: 15),
 
-                      // ปุ่ม Search (แยกออกมาเพื่อให้กล่องขนาดเท่ากัน)
+                      //ปุ่ม Search รายการรถ
                       SizedBox(
                         width: 120,
                         height: 45,
@@ -116,7 +114,7 @@ class _SearchPageState extends State<SearchPage> {
             ),
           ),
 
-          // --- ส่วนที่ 2: รายการรถ (Clickable) ---
+          //รายการรถ
           Expanded(
             child: _showResults
                 ? ListView(
@@ -136,12 +134,11 @@ class _SearchPageState extends State<SearchPage> {
         ],
       ),
 
-      // --- Bottom Navigation Bar ---
+      //Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0, // หน้านี้คือ Bus ให้เป็น 0
+        currentIndex: 0,
         onTap: (index) {
           if (index == 1) {
-            // ไปหน้า Saved (Station)
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -149,7 +146,6 @@ class _SearchPageState extends State<SearchPage> {
               ),
             );
           } else if (index == 2) {
-            // ไปหน้า Notifications (Notice)
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const NoticePage()),
@@ -179,7 +175,7 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // ฟังก์ชันสร้าง Card ที่กดแล้วไปหน้า Map
+  //ฟังก์ชันสร้าง Card ที่กดแล้วไปหน้า Map
   Widget _buildClickableCard(String round, String time) {
     return GestureDetector(
       onTap: () {
@@ -199,12 +195,11 @@ class _SearchPageState extends State<SearchPage> {
     required String hint,
   }) {
     return Container(
-      height: 50, // ความสูงเท่ากันทั้งสองกล่อง
-      width: double.infinity, // กว้างเต็มพื้นที่
+      height: 50,
+      width: double.infinity,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(4),
-        // ใช้ withValues ตามมาตรฐานใหม่
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -230,7 +225,6 @@ class _SearchPageState extends State<SearchPage> {
   }
 }
 
-// Widget การ์ดแสดงผล (แยกออกมาเพื่อให้รองรับ Hover)
 class BusTicketCard extends StatefulWidget {
   final String round;
   final String time;
@@ -254,7 +248,6 @@ class _BusTicketCardState extends State<BusTicketCard> {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: Colors.white,
-          // ถ้า Hover ให้มีขอบส้ม
           border: _isHovering
               ? Border.all(color: const Color(0xFFFF9838), width: 2)
               : null,

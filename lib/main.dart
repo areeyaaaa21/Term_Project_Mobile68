@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'search_page.dart'; // เชื่อมต่อไปหน้า Search
+import 'search_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -29,20 +29,14 @@ class LandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(
-        255,
-        255,
-        255,
-        255,
-      ), // สีส้มพื้นหลัง
+      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
       body: Stack(
         children: [
-          // 2. เนื้อหาตรงกลาง
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // รูปโลโก้
+                //รูปโลโก้
                 SizedBox(
                   width: 250,
                   child: Image.asset(
@@ -57,7 +51,7 @@ class LandingPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 40),
 
-                // ปุ่ม START
+                //ปุ่ม start
                 SizedBox(
                   width: 180,
                   height: 60,

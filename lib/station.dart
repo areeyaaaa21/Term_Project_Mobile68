@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'search_page.dart'; // หน้าค้นหา
-import 'notice.dart'; // หน้าแจ้งเตือน // import เพื่อให้กดกลับไปหน้าแรก (Search) ได้
+import 'search_page.dart';
+import 'notice.dart';
 
 class SavedStationsPage extends StatefulWidget {
   const SavedStationsPage({super.key});
@@ -23,7 +23,7 @@ class _SavedStationsPageState extends State<SavedStationsPage> {
         children: [
           const SizedBox(height: 20),
 
-          // หัวข้อ "Bus Stations"
+          //หัวข้อ "Bus Stations"
           const Text(
             "Bus Stations",
             style: TextStyle(
@@ -42,7 +42,7 @@ class _SavedStationsPageState extends State<SavedStationsPage> {
 
           const SizedBox(height: 10),
 
-          // รายการป้ายรถ
+          //รายการป้ายรถ
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -58,18 +58,16 @@ class _SavedStationsPageState extends State<SavedStationsPage> {
         ],
       ),
 
-      // Bottom Navigation Bar
+      //Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 1, // หน้านี้คือ Saved ให้เป็น 1
+        currentIndex: 1,
         onTap: (index) {
           if (index == 0) {
-            // ไปหน้า Bus (SearchPage)
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const SearchPage()),
             );
           } else if (index == 2) {
-            // ไปหน้า Notifications (NoticePage)
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const NoticePage()),
